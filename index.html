@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f8f5">
+  <meta name="description" content="Civil engineering portfolio — projects, education, experience and professional work.">
+  <title>Your Name | Civil Engineering Portfolio</title>
+  <style>
+    :root{
+      --paper:#f7f8f5; --surface:#ffffff; --ink:#202b2a; --muted:#687572;
+      --green:#285e53; --green-dark:#1d493f; --lime:#d7e7a8; --orange:#e59a69;
+      --line:#e5e9e3; --shadow:0 18px 50px rgba(28,52,45,.09);
+      --radius:22px; --max:1160px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:92px}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.6}
+    a{color:inherit;text-decoration:none}
+    button,input{font:inherit}
+    button{cursor:pointer}
+    img{display:block;max-width:100%}
+    .wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
+    .topbar{position:sticky;top:0;z-index:50;background:rgba(247,248,245,.88);backdrop-filter:blur(16px);border-bottom:1px solid rgba(229,233,227,.85)}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{font-weight:850;letter-spacing:-.04em;font-size:1.08rem}
+    .brand span{color:var(--green)}
+    .navlinks{display:flex;align-items:center;gap:22px;font-size:.88rem;color:var(--muted)}
+    .navlinks a:hover,.navlinks a.active{color:var(--green);font-weight:700}
+    .nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:999px;padding:12px 18px;background:var(--green);color:white;font-weight:700;transition:.25s;box-shadow:0 8px 20px rgba(40,94,83,.16)}
+    .nav-cta:hover,.btn:hover{background:var(--green-dark);transform:translateY(-2px)}
+    .btn.light{background:#edf2e8;color:var(--green);box-shadow:none}
+    .btn.outline{background:transparent;color:var(--green);border:1px solid #cbd8ce;box-shadow:none}
+    .menu-btn{display:none;border:1px solid var(--line);background:white;border-radius:12px;padding:9px 12px;color:var(--ink)}
+    .hero{padding:74px 0 62px;position:relative;overflow:hidden}
+    .hero:before{content:"";position:absolute;width:430px;height:430px;border-radius:50%;background:var(--lime);opacity:.42;right:-170px;top:-220px;filter:blur(2px)}
+    .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:54px;position:relative}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--green);font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+    .eyebrow:before{content:"";width:24px;height:2px;background:var(--orange)}
+    h1{font-size:clamp(3rem,7vw,5.8rem);line-height:.99;letter-spacing:-.075em;margin:20px 0}
+    h1 em{font-style:normal;color:var(--green)}
+    .hero-copy{font-size:1.08rem;color:var(--muted);max-width:590px}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+    .hero-note{display:flex;gap:18px;align-items:center;margin-top:36px;color:var(--muted);font-size:.86rem}
+    .mini-stat{border-left:2px solid var(--lime);padding-left:12px}
+    .mini-stat strong{display:block;color:var(--ink);font-size:1.1rem}
+    .profile-card{background:var(--surface);padding:14px;border-radius:30px;box-shadow:var(--shadow);transform:rotate(2deg);max-width:390px;margin-left:auto}
+    .profile-frame{height:410px;border-radius:22px;overflow:hidden;background:linear-gradient(145deg,#dfe9d9,#c4d8ce);position:relative}
+    .profile-frame img{width:100%;height:100%;object-fit:cover}
+    .profile-placeholder{height:100%;display:grid;place-items:center;text-align:center;color:var(--green);padding:30px}
+    .profile-placeholder .monogram{font-size:6rem;line-height:1;font-weight:900;letter-spacing:-.1em}
+    .photo-tools{display:flex;justify-content:space-between;align-items:center;padding:13px 5px 2px;font-size:.82rem;color:var(--muted)}
+    .tiny-btn{border:0;background:#edf2e8;color:var(--green);border-radius:999px;padding:7px 11px;font-size:.78rem;font-weight:750}
+    section{padding:78px 0}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:30px}
+    .kicker{font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;color:var(--green);font-weight:850}
+    h2{font-size:clamp(2rem,4vw,3.25rem);letter-spacing:-.06em;line-height:1.05;margin:8px 0 0}
+    .section-intro{color:var(--muted);max-width:510px;margin:0}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+    .panel p{color:var(--muted);margin-bottom:0}
+    .highlight-panel{background:var(--green);color:white;border-radius:var(--radius);padding:28px;position:relative;overflow:hidden}
+    .highlight-panel:after{content:"";position:absolute;width:180px;height:180px;border:1px solid rgba(255,255,255,.2);border-radius:50%;right:-55px;bottom:-95px}
+    .highlight-panel p{color:rgba(255,255,255,.78)}
+    .pill-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+    .pill{font-size:.78rem;border-radius:999px;background:#edf2e8;color:var(--green);padding:7px 11px;font-weight:700}
+    .folder-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+    .folder{border:1px solid var(--line);background:white;border-radius:18px;padding:20px;text-align:left;transition:.25s;min-height:150px;display:flex;flex-direction:column;justify-content:space-between}
+    .folder:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#c5d5c9}
+    .folder-icon{font-size:1.65rem}
+    .folder strong{display:block;font-size:1.02rem;margin-top:14px}
+    .folder small{color:var(--muted)}
+    .folder-detail{margin-top:18px;background:#edf2e8;border-radius:18px;padding:22px;display:none}
+    .folder-detail.open{display:block;animation:rise .35s ease both}
+    .detail-top{display:flex;justify-content:space-between;align-items:center;gap:15px}
+    .detail-top h3{margin:0}
+    .detail-list{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:15px}
+    .detail-item{background:white;padding:13px 15px;border-radius:12px;color:var(--muted);font-size:.9rem}
+    .timeline{border-left:2px solid #d9e4d8;margin-left:8px;padding-left:25px;display:grid;gap:18px}
+    .timeline-item{position:relative;background:white;border:1px solid var(--line);border-radius:17px;padding:20px}
+    .timeline-item:before{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:var(--orange);left:-32px;top:25px;border:3px solid var(--paper)}
+    .timeline-item h3{margin:0 0 4px;font-size:1.05rem}
+    .meta{color:var(--green);font-size:.82rem;font-weight:750}
+    .timeline-item p{margin:8px 0 0;color:var(--muted);font-size:.92rem}
+    .skills-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:20px}
+    .skill-list{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+    .skill{border:1px solid var(--line);background:white;border-radius:12px;padding:10px 13px;font-size:.88rem;font-weight:650}
+    .software-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .software{background:white;border:1px solid var(--line);border-radius:15px;padding:17px}
+    .software b{display:block}.software span{font-size:.82rem;color:var(--muted)}
+    .upload-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+    .file-label{display:inline-flex;align-items:center;gap:8px;border:1px dashed #9db7a7;border-radius:12px;padding:11px 14px;color:var(--green);font-weight:700;font-size:.86rem;cursor:pointer}
+    input[type=file]{display:none}
+    .file-status{font-size:.83rem;color:var(--muted);margin-top:10px}
+    .gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+    .gallery-tile{height:220px;border-radius:17px;background:linear-gradient(135deg,#dce8d9,#f0dfcf);overflow:hidden;position:relative}
+    .gallery-tile img{width:100%;height:100%;object-fit:cover}
+    .gallery-tile span{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.9);padding:6px 10px;border-radius:999px;font-size:.76rem;font-weight:750}
+    .contact-box{background:var(--green);border-radius:28px;padding:clamp(26px,5vw,55px);color:white;display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}
+    .contact-box p{color:rgba(255,255,255,.76)}
+    .contact-links{display:grid;gap:10px}
+    .contact-link{padding:13px 15px;border:1px solid rgba(255,255,255,.22);border-radius:13px;display:flex;justify-content:space-between;gap:10px}
+    .contact-link:hover{background:rgba(255,255,255,.09)}
+    footer{padding:28px 0;color:var(--muted);font-size:.82rem}
+    .footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:20px}
+    .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+    .reveal.visible{opacity:1;transform:none}
+    .toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#203c35;color:white;padding:11px 17px;border-radius:999px;font-size:.85rem;opacity:0;pointer-events:none;transition:.3s;z-index:100}
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+    .muted{color:var(--muted)}
+    @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+    @media(max-width:850px){
+      .navlinks{display:none;position:absolute;top:76px;left:0;right:0;background:var(--paper);padding:18px 24px 24px;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}
+      .navlinks.open{display:flex}.menu-btn{display:block}.nav-cta{display:none}
+      .hero-grid,.skills-layout{grid-template-columns:1fr}.profile-card{margin:15px auto 0;max-width:340px}.profile-frame{height:340px}
+      .folder-grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media(max-width:600px){
+      .wrap{width:min(100% - 28px,var(--max))}.hero{padding:52px 0 40px}
+      section{padding:58px 0}.section-head{display:block}.section-intro{margin-top:12px}
+      .about-grid,.contact-box{grid-template-columns:1fr}.folder-grid{grid-template-columns:1fr 1fr}
+      .folder{min-height:135px;padding:15px}.gallery-grid{grid-template-columns:1fr 1fr}.gallery-tile{height:155px}
+      .detail-list{grid-template-columns:1fr}.hero-note{gap:12px}.mini-stat strong{font-size:1rem}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="#home">YOUR<span>NAME</span>.</a>
+      <nav class="navlinks" id="navlinks" aria-label="Main navigation">
+        <a href="#about">Profile</a><a href="#education">Education</a><a href="#experience">Internships</a>
+        <a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a>
+      </nav>
+      <a class="nav-cta" href="#contact">Let's connect ↗</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-grid">
+        <div class="reveal">
+          <div class="eyebrow">Civil engineering portfolio</div>
+          <h1>Building ideas.<br><em>Shaping spaces.</em></h1>
+          <p class="hero-copy">Hello, I'm <strong contenteditable="true" data-edit="name">Your Name</strong> — a final-year Civil Engineering student interested in thoughtful design, structural systems and the built environment.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#projects">Explore my work <span>↗</span></a>
+            <a class="btn light" href="#about">A little about me</a>
+          </div>
+          <div class="hero-note">
+            <div class="mini-stat"><strong>Final year</strong><span> Civil Engineering</span></div>
+            <div class="mini-stat"><strong>Design + analysis</strong><span> Learning by doing</span></div>
+          </div>
+        </div>
+        <div class="profile-card reveal">
+          <div class="profile-frame" id="profileFrame">
+            <div class="profile-placeholder" id="profilePlaceholder"><div><div class="monogram">YN</div><p>Add your profile photo</p></div></div>
+            <img id="profileImage" alt="Profile photograph" hidden>
+          </div>
+          <div class="photo-tools"><span>PROFILE / 01</span><label class="tiny-btn" for="profileUpload">＋ Change photo</label><input id="profileUpload" type="file" accept="image/*"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head reveal"><div><div class="kicker">01 / Profile</div><h2>A little about me.</h2></div><p class="section-intro">A space for your story, interests and the kind of engineer you are working towards becoming.</p></div>
+        <div class="about-grid">
+          <article class="panel reveal"><h3>My profile</h3><p contenteditable="true" data-edit="bio">I am a final-year Civil Engineering student developing my knowledge in structural and architectural design, engineering analysis and the practical side of construction. I enjoy turning concepts into clear, considered solutions and continuously learning new tools and techniques.</p><div class="pill-row"><span class="pill">Civil Engineering</span><span class="pill">Structural Design</span><span class="pill">Built Environment</span></div></article>
+          <article class="highlight-panel reveal"><div class="kicker" style="color:#d7e7a8">What drives me</div><h3 style="font-size:1.7rem;line-height:1.15">Curiosity, precision and purposeful design.</h3><p contenteditable="true" data-edit="approach">I believe good engineering brings together technical understanding, creativity and responsibility. This portfolio documents my progress, projects and experiences.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="wrap">
+        <div class="section-head reveal"><div><div class="kicker">02 / Learning</div><h2>Education.</h2></div><p class="section-intro">Your academic journey, qualifications and relevant learning milestones.</p></div>
+        <div class="timeline">
+          <article class="timeline-item reveal"><div class="meta" contenteditable="true">YEAR – PRESENT</div><h3 contenteditable="true">Bachelor's Degree in Civil Engineering</h3><div class="muted" contenteditable="true">Your University · Uganda</div><p contenteditable="true">Final-year student. Add your focus areas, notable coursework or academic achievements here.</p></article>
+          <article class="timeline-item reveal"><div class="meta" contenteditable="true">PREVIOUS YEARS</div><h3 contenteditable="true">Previous Education</h3><div class="muted" contenteditable="true">Institution name</div><p contenteditable="true">Add your previous qualification and dates, or remove this entry if not needed.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="wrap">
+        <div class="section-head reveal"><div><div class="kicker">03 / Experience</div><h2>Internships.</h2></div><p class="section-intro">Showcase industrial training, site experience and what you learned along the way.</p></div>
+        <div class="folder-grid">
+          <button class="folder reveal" data-folder="intern1"><span class="folder-icon">📁</span><span><strong>Internship 01</strong><small>Company · Dates · View details</small></span></button>
+          <button class="folder reveal" data-folder="intern2"><span class="folder-icon">📁</span><span><strong>Internship 02</strong><small>Add another placement</small></span></button>
+          <button class="folder reveal" data-folder="intern3"><span class="folder-icon">＋</span><span><strong>Future experience</strong><small>Keep adding as you grow</small></span></button>
+        </div>
+        <div class="folder-detail" id="intern1"><div class="detail-top"><h3 contenteditable="true">Internship 01 — Organisation name</h3><button class="tiny-btn close-detail">Close ×</button></div><p contenteditable="true">Add your role, location, dates, responsibilities, skills gained and a short reflection. You can add photographs or reports to the project files when publishing.</p></div>
+        <div class="folder-detail" id="intern2"><div class="detail-top"><h3 contenteditable="true">Internship 02 — Organisation name</h3><button class="tiny-btn close-detail">Close ×</button></div><p contenteditable="true">Add details of another internship, industrial training placement or relevant work experience.</p></div>
+        <div class="folder-detail" id="intern3"><div class="detail-top"><h3>More experience</h3><button class="tiny-btn close-detail">Close ×</button></div><p>Duplicate an internship folder in the HTML to add another entry.</p></div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="wrap">
+        <div class="section-head reveal"><div><div class="kicker">04 / Selected work</div><h2>Projects.</h2></div><p class="section-intro">Currently focused on structural and architectural work, organised into browsable collections.</p></div>
+        <div class="folder-grid">
+          <button class="folder reveal" data-folder="structural"><span class="folder-icon">🏗️</span><span><strong>Structural projects</strong><small>Design, detailing and structural concepts</small></span></button>
+          <button class="folder reveal" data-folder="architectural"><span class="folder-icon">📐</span><span><strong>Architectural projects</strong><small>Plans, elevations and 3D design</small></span></button>
+        </div>
+        <div class="folder-detail" id="structural"><div class="detail-top"><h3>Structural projects</h3><button class="tiny-btn close-detail">Close ×</button></div><div class="detail-list"><div class="detail-item" contenteditable="true">Project 01 — Project title / year</div><div class="detail-item" contenteditable="true">Project 02 — Project title / year</div><div class="detail-item" contenteditable="true">Project 03 — Project title / year</div><div class="detail-item">Add more project cards by duplicating an item.</div></div><p class="muted">For each project, include a short brief, your contribution, software used, drawings and final outputs.</p></div>
+        <div class="folder-detail" id="architectural"><div class="detail-top"><h3>Architectural projects</h3><button class="tiny-btn close-detail">Close ×</button></div><div class="detail-list"><div class="detail-item" contenteditable="true">Project 01 — Project title / year</div><div class="detail-item" contenteditable="true">Project 02 — Project title / year</div><div class="detail-item" contenteditable="true">Project 03 — Project title / year</div><div class="detail-item">Add more project cards by duplicating an item.</div></div><p class="muted">Include floor plans, elevations, sections, renders and a brief explanation of your design decisions.</p></div>
+      </div>
+    </section>
+
+    <section id="final-project">
+      <div class="wrap">
+        <div class="section-head reveal"><div><div class="kicker">05 / Research</div><h2>Final year project.</h2></div><p class="section-intro">Give your capstone work its own space, from the research question to the final report.</p></div>
+        <article class="panel reveal">
+          <div class="meta" contenteditable="true">UNDERGRADUATE RESEARCH / 2026–2027</div>
+          <h3 contenteditable="true">Your final year project title</h3>
+          <p contenteditable="true">Write a concise summary of your research problem, objectives, methodology and expected contribution. Update this section as your project develops.</p>
+          <div class="pill-row"><span class="pill">Research</span><span class="pill">Methodology</span><span class="pill">Final report</span></div>
+          <div class="upload-row"><label class="file-label" for="fypUpload">＋ Choose project document</label><input id="fypUpload" type="file" accept=".pdf,.doc,.docx"><span class="file-status" id="fypStatus">No document selected</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="certificates">
+      <div class="wrap">
+        <div class="section-head reveal"><div><div class="kicker">06 / Recognition</div><h2>Personal certificates.</h2></div><p class="section-intro">Training certificates, short courses, awards and other credentials.</p></div>
+        <div class="folder-grid">
+          <button class="folder reveal" data-folder="cert1"><span class="folder-icon">📜</span><span><strong>Technical certificates</strong><small>Software and engineering training</small></span></button>
+          <button class="folder reveal" data-folder="cert2"><span class="folder-icon">🏅</span><span><strong>Other achievements</strong><small>Awards, leadership and participation</small></span></button>
+        </div>
+        <div class="folder-detail" id="cert1"><div class="detail-top"><h3>Technical certificates</h3><button class="tiny-btn close-detail">Close ×</button></div><p contenteditable="true">Add certificate name, issuing organisation, date and a link or file reference.</p></div>
+        <div class="folder-detail" id="cert2"><div class="detail-top"><h3>Other achievements</h3><button class="tiny-btn close-detail">Close ×</button></div><p contenteditable="true">Add awards, participation certificates, leadership roles and other achievements.</p></div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="wrap">
+        <div class="section-head reveal"><div><div class="kicker">07 / Toolkit</div><h2>Skills & software.</h2></div><p class="section-intro">Highlight your technical strengths and the tools you use to develop your ideas.</p></div>
+        <div class="skills-layout">
+          <article class="panel reveal"><h3>Skills</h3><p>Add or edit these examples to reflect your actual abilities.</p><div class="skill-list"><span class="skill" contenteditable="true">Structural concepts</span><span class="skill" contenteditable="true">Architectural drafting</span><span class="skill" contenteditable="true">Engineering drawings</span><span class="skill" contenteditable="true">Technical reporting</span><span class="skill" contenteditable="true">Team collaboration</span><span class="skill" contenteditable="true">Problem solving</span></div></article>
+          <article class="panel reveal"><h3>Software</h3><p>Organised by your design and analysis workflow.</p><div class="software-grid" style="margin-top:18px"><div class="software"><b>Revit</b><span>BIM / building modelling</span></div><div class="software"><b>Archicad</b><span>Architectural design</span></div><div class="software"><b>Structural analysis</b><span>Add software you use</span></div><div class="software"><b>Other tools</b><span>AutoCAD, Excel, etc.</span></div></div></article>
+        </div>
+        <div class="folder-grid" style="margin-top:16px">
+          <button class="folder reveal" data-folder="design"><span class="folder-icon">📐</span><span><strong>Design projects</strong><small>Archicad / Revit</small></span></button>
+          <button class="folder reveal" data-folder="analysis"><span class="folder-icon">📊</span><span><strong>Analysis projects</strong><small>Calculations and modelling</small></span></button>
+        </div>
+        <div class="folder-detail" id="design"><div class="detail-top"><h3>Design projects — Archicad / Revit</h3><button class="tiny-btn close-detail">Close ×</button></div><p contenteditable="true">Add design exercises, BIM models, drawing sets, renders and project descriptions.</p></div>
+        <div class="folder-detail" id="analysis"><div class="detail-top"><h3>Analysis projects</h3><button class="tiny-btn close-detail">Close ×</button></div><p contenteditable="true">Add structural analysis models, calculations, assumptions, results and engineering commentary.</p></div>
+      </div>
+    </section>
+
+    <section id="cv">
+      <div class="wrap">
+        <div class="section-head reveal"><div><div class="kicker">08 / Career</div><h2>My CV.</h2></div><p class="section-intro">Make your latest CV easy for recruiters and collaborators to access.</p></div>
+        <article class="panel reveal">
+          <h3>Curriculum Vitae</h3><p>Choose your CV PDF below. The download button will become available on this page during your current visit. For a permanent public download, place your PDF in the website folder and update the link when publishing.</p>
+          <div class="upload-row"><label class="file-label" for="cvUpload">＋ Upload / change CV (PDF)</label><input id="cvUpload" type="file" accept="application/pdf,.pdf"><a class="btn light" id="cvDownload" href="#" download="Your-Name-CV.pdf" aria-disabled="true">↓ Download CV</a></div>
+          <div class="file-status" id="cvStatus">No CV selected yet.</div>
+        </article>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="wrap">
+        <div class="section-head reveal"><div><div class="kicker">09 / Moments & making</div><h2>Gallery.</h2></div><p class="section-intro">A visual journal of site visits, studio work, field experiences and university life.</p></div>
+        <div class="gallery-grid" id="galleryGrid">
+          <div class="gallery-tile"><span>Site & fieldwork</span></div><div class="gallery-tile"><span>Design process</span></div><div class="gallery-tile"><span>University life</span></div>
+        </div>
+        <div class="upload-row"><label class="file-label" for="galleryUpload">＋ Add gallery photos</label><input id="galleryUpload" type="file" accept="image/*" multiple><span class="file-status" id="galleryStatus">Choose images to preview them here.</span></div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="contact-box reveal">
+          <div><div class="kicker" style="color:#d7e7a8">10 / Get in touch</div><h2>Let's build<br>something meaningful.</h2><p>For opportunities, collaboration or a conversation about engineering and design, feel free to reach out.</p></div>
+          <div class="contact-links">
+            <a class="contact-link" href="mailto:your.email@example.com"><span>✉ your.email@example.com</span><span>↗</span></a>
+            <a class="contact-link" href="https://www.linkedin.com/" target="_blank" rel="noopener"><span>in LinkedIn profile</span><span>↗</span></a>
+            <a class="contact-link" href="#" onclick="return false"><span>⌖ Kampala, Uganda</span><span>•</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap footer-inner"><span>© <span id="year"></span> Your Name. Built with curiosity & care.</span><a href="#home">Back to top ↑</a></div></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // Mobile navigation
+    const menuBtn=document.getElementById('menuBtn'), navlinks=document.getElementById('navlinks');
+    menuBtn.addEventListener('click',()=>{const open=navlinks.classList.toggle('open');menuBtn.setAttribute('aria-expanded',open);menuBtn.textContent=open?'✕':'☰';});
+    navlinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{navlinks.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.textContent='☰';}));
+
+    // Gentle reveal animations as sections enter the viewport
+    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}}),{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+    // Folder-style browsing: open one collection at a time
+    document.querySelectorAll('[data-folder]').forEach(btn=>btn.addEventListener('click',()=>{
+      const target=document.getElementById(btn.dataset.folder);
+      document.querySelectorAll('.folder-detail').forEach(d=>{if(d!==target)d.classList.remove('open');});
+      target.classList.toggle('open');
+      if(target.classList.contains('open'))target.scrollIntoView({behavior:'smooth',block:'nearest'});
+    }));
+    document.querySelectorAll('.close-detail').forEach(btn=>btn.addEventListener('click',()=>btn.closest('.folder-detail').classList.remove('open')));
+
+    // Image uploads preview in this browser session
+    function previewImage(file,img,placeholder){
+      if(!file)return;
+      const url=URL.createObjectURL(file);img.src=url;img.hidden=false;if(placeholder)placeholder.hidden=true;
+      showToast('Photo preview updated. Add the image to your website folder to publish it permanently.');
+    }
+    document.getElementById('profileUpload').addEventListener('change',e=>previewImage(e.target.files[0],document.getElementById('profileImage'),document.getElementById('profilePlaceholder')));
+    document.getElementById('galleryUpload').addEventListener('change',e=>{
+      const grid=document.getElementById('galleryGrid');
+      [...e.target.files].forEach(file=>{if(!file.type.startsWith('image/'))return;const tile=document.createElement('div');tile.className='gallery-tile';const img=document.createElement('img');img.src=URL.createObjectURL(file);img.alt=file.name;const label=document.createElement('span');label.textContent=file.name;tile.append(img,label);grid.prepend(tile);});
+      document.getElementById('galleryStatus').textContent=e.target.files.length+' image(s) previewed in this browser session.';
+      showToast('Gallery preview updated. Add these image files to your website folder before publishing.');
+    });
+
+    // CV file preview/download for this browser session
+    let cvUrl=null;
+    document.getElementById('cvUpload').addEventListener('change',e=>{
+      const file=e.target.files[0];if(!file)return;
+      if(file.type!=='application/pdf'&&!file.name.toLowerCase().endsWith('.pdf')){showToast('Please choose a PDF file for your CV.');return;}
+      if(cvUrl)URL.revokeObjectURL(cvUrl);cvUrl=URL.createObjectURL(file);
+      const link=document.getElementById('cvDownload');link.href=cvUrl;link.setAttribute('aria-disabled','false');link.classList.remove('light');
+      document.getElementById('cvStatus').textContent='Ready: '+file.name;
+      showToast('CV ready to download in this browser session.');
+    });
+
+    // Final year project document: local selection feedback
+    document.getElementById('fypUpload').addEventListener('change',e=>{const f=e.target.files[0];document.getElementById('fypStatus').textContent=f?f.name:'No document selected';});
+
+    // Friendly feedback
+    let toastTimer;function showToast(message){const t=document.getElementById('toast');t.textContent=message;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),3600);}
+    document.getElementById('year').textContent=new Date().getFullYear();
+
+    // Editable sample text is intentional: click into the sample copy and type your own.
+    // Save your edits in the HTML file (or in your code editor) before publishing.
+  </script>
+</body>
+</html>
